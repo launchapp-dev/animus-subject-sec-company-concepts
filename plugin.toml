@@ -1,0 +1,74 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-sec-company-concepts"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "SEC EDGAR XBRL company concept facts subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-sec-company-concepts"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "sec.company_concept_fact/list",
+  "sec.company_concept_fact/get",
+  "sec.company_concept_fact/schema",
+  "health/check",
+]
+subject_kinds = ["sec.company_concept_fact"]
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_CIK"
+description = "Optional CIK. Defaults to 0000320193."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_TAXONOMY"
+description = "Optional XBRL taxonomy. Defaults to us-gaap."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_CONCEPT"
+description = "Optional XBRL concept tag. Defaults to Assets."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_UNIT"
+description = "Optional XBRL unit. Defaults to USD."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_FORMS"
+description = "Optional comma-separated form filter, such as 10-K,10-Q,20-F."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_API_URL"
+description = "Optional SEC companyconcept API base URL. Defaults to https://data.sec.gov/api/xbrl/companyconcept."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_ARCHIVE_BASE_URL"
+description = "Optional SEC archive base URL. Defaults to https://www.sec.gov/Archives/edgar/data."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_LOCAL_QUERY"
+description = "Optional local text query applied to facts after fetch."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_LIMIT"
+description = "Optional maximum fact count from 1 to 1000. Defaults to 50."
+required = false
+
+[[env]]
+key = "SEC_COMPANY_CONCEPTS_USER_AGENT"
+description = "Optional SEC-compliant User-Agent string with contact information."
+required = false
